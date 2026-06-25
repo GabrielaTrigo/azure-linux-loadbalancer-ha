@@ -1,0 +1,35 @@
+version: '3'
+
+networks:
+  red-telematica:
+    driver: bridge
+
+services:
+  nodo-web-01:
+    image: nginx:latest
+    container_name: Nodo-Linux-01
+    volumes:
+      - ./nodo1:/usr/share/nginx/html
+    networks:
+      - red-telematica
+
+  nodo-web-02:
+    image: nginx:latest
+    container_name: Nodo-Linux-02
+    volumes:
+      - ./nodo2:/usr/share/nginx/html
+    networks:
+      - red-telematica
+
+  balanceador:
+    image: nginx:latest
+    container_name: Balanceador-Simulado
+    ports:
+      - "80:80"
+    volumes:
+      - ./nginx.conf:/etc/nginx/nginx.conf:ro
+    depends_on:
+      - nodo-web-01
+      - nodo-web-02
+    networks:
+      - red-telematica
